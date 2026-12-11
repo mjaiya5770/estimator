@@ -183,4 +183,5 @@
   <url><loc>https://estimator.website/about.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://estimator.website/contact.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://estimator.website/tools/project-cost-estimator.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://estimator.website/api.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
