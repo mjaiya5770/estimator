@@ -188,4 +188,8 @@
   <url><loc>https://estimator.website/tools/income-tax-calculator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://estimator.website/tools/self-employment-tax-calculator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://estimator.website/tools/capital-gains-tax-calculator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://estimator.website/tools/adsense-calculator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://estimator.website/tools/cpm-calculator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://estimator.website/tools/cpc-calculator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://estimator.website/tools/affiliate-earnings-calculator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
