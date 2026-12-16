@@ -243,3 +243,23 @@ if ('serviceWorker' in navigator) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* EMBED-CTA (Dec 16): on owned tool pages, offer the free embed. */
+(function () {
+  try {
+    var m = location.pathname.match(/\/tools\/([a-z0-9\-]+)\.html$/);
+    if (!m) return;
+    var OWNED = ["adsense-calculator", "affiliate-earnings-calculator", "asphalt-estimator", "baluster-estimator", "bathroom-remodel-estimator", "board-foot-estimator", "brick-estimator", "btu-estimator", "cabinet-door-calculator", "capital-gains-tax-calculator", "carpet-estimator", "catering-estimator", "concrete-block-estimator", "concrete-block-fill-estimator", "concrete-calculator", "concrete-mix-estimator", "countertop-estimator", "cpc-calculator", "cpm-calculator", "deck-cost-estimator", "deck-material-estimator", "deck-stain-estimator", "driveway-cost-estimator", "drywall-calculator", "drywall-cost-estimator", "epoxy-estimator", "ev-charging-cost-estimator", "fence-cost-estimator", "fence-estimator", "flooring-calculator", "framing-estimator", "french-drain-estimator", "grass-seed-estimator", "gravel-calculator", "gutter-cost-estimator", "home-addition-cost-estimator", "home-renovation-estimator", "house-building-cost-estimator", "house-cleaning-cost-estimator", "hvac-cost-estimator", "income-tax-calculator", "insulation-estimator", "kitchen-remodel-estimator", "lawn-care-cost-estimator", "material-weight-calculator", "metal-roofing-estimator", "moving-cost-estimator", "mulch-calculator", "paint-coverage-calculator", "painting-cost-estimator", "paver-estimator", "pet-cost-estimator", "plant-spacing-estimator", "plywood-estimator", "pool-volume-estimator", "project-cost-estimator", "rafter-length-calculator", "rebar-estimator", "retaining-wall-estimator", "roof-pitch-calculator", "roof-replacement-cost-estimator", "roofing-estimator", "sand-estimator", "self-employment-tax-calculator", "shed-cost-estimator", "siding-cost-estimator", "siding-estimator", "sod-estimator", "solar-cost-estimator", "square-footage-calculator", "stair-estimator", "stone-estimator", "tank-volume-estimator", "tax-return-estimator", "tile-calculator", "topsoil-estimator", "tree-removal-cost-estimator", "trim-molding-estimator", "trip-cost-estimator", "wainscoting-calculator", "wallpaper-estimator", "water-bill-estimator", "water-heater-cost-estimator", "wedding-cost-estimator", "window-replacement-cost-estimator"];
+    if (OWNED.indexOf(m[1]) === -1) return;
+    if (document.querySelector('.nn-embed-cta')) return;
+    var main = document.querySelector('main') || document.body;
+    var div = document.createElement('div');
+    div.className = 'card nn-embed-cta';
+    div.innerHTML = '<h2>Put this calculator on your own site</h2>' +
+      '<p>Free to embed — your visitors calculate without leaving your page. ' +
+      'Pick the size, copy one snippet, done.</p>' +
+      '<p><a class="btn" href="../embed.html#' + m[1] + '">Get this calculator for your site &rarr;</a></p>';
+    var faq = main.querySelector('.card.faq');
+    if (faq) main.insertBefore(div, faq); else main.appendChild(div);
+  } catch (e) { /* never break the page */ }
+})();
