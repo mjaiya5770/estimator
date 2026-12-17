@@ -226,9 +226,10 @@ function ceilg(x){return Math.ceil(x-1e-9);}
 
 /*PURE-BEGIN*/
 function stoneCalc(area,depthIn,sizeIn){
-  var yd=area*depthIn/12/27, tons=yd*1.35;
+  var density={1:1.40,2:1.35,3:1.20}[sizeIn]||1.35;
+  var yd=area*depthIn/12/27, tons=yd*density;
   var bags=Math.ceil(tons*2000/50-1e-9);
-  var covPerTon=depthIn>0?27*12/depthIn/1.35:0;
+  var covPerTon=depthIn>0?27*12/depthIn/density:0;
   return {yd:yd,tons:tons,bags:bags,covPerTon:covPerTon};
 }
 /*PURE-END*/
